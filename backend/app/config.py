@@ -3,21 +3,17 @@ from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import Optional
 
-
 # Find .env file - check project root first, then backend directory
-_config_dir = Path(__file__).parent.parent.parent  # Go up to project root
-_env_file = _config_dir / ".env"
-if not _env_file.exists():
-    _env_file = _config_dir / "backend" / ".env"  # Fallback to backend/.env
+BASE_DIR = Path(__file__).resolve().parent.parent  # backend/
+ENV_FILE = BASE_DIR / ".env"
 
 
 class Settings(BaseSettings):
     """Application configuration settings."""
     
     model_config = SettingsConfigDict(
-        env_file=str(_env_file) if _env_file.exists() else ".env",
+        env_file=BASE_DIR / ".env",
         env_file_encoding="utf-8",
-        case_sensitive=True
     )
     
     # OpenAI Configuration
